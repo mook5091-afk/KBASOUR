@@ -331,6 +331,22 @@
   /* ① 입장 홀 */
   #gate.hall{ position:relative; height:100vh; min-height:640px; overflow:hidden; background:#000; color:var(--ink); }
   .hall-img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:opacity 1.2s; }
+  .hall-wall{ position:absolute; left:0; right:0; top:11vh; display:flex; flex-direction:column; gap:28px; opacity:.95;
+    -webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); }
+  .lane{ display:flex; gap:28px; width:max-content; animation:drift var(--dur,60s) linear infinite; }
+  .lane.rev{ animation-direction:reverse; margin-left:-120px; }
+  #gate:hover .lane{ animation-play-state:paused; }
+  @keyframes drift{ to{ transform:translateX(-50%) } }
+  .wall-tile{ margin:0; width:clamp(150px,15vw,210px); flex:none; }
+  .wall-pic{ aspect-ratio:1/1; background:radial-gradient(circle at 50% 40%,#2A2A2E,#141416 75%); display:flex; align-items:center; justify-content:center; overflow:hidden;
+    box-shadow:0 24px 40px -18px rgba(0,0,0,.9), inset 0 0 0 1px rgba(255,255,255,.05); }
+  .wall-pic img{ max-width:86%; max-height:86%; object-fit:contain; filter:contrast(1.06) saturate(1.08) drop-shadow(0 14px 18px rgba(0,0,0,.6)); }
+  .wall-tile figcaption{ margin-top:10px; font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #gate .hall-dark{ background:radial-gradient(circle 340px at var(--x,50%) var(--y,35%),transparent 0,rgba(17,17,19,.35) 50%,rgba(17,17,19,.78) 100%),
+    linear-gradient(180deg,transparent 45%,rgba(17,17,19,.96) 78%); }
+  #gate.hall{ background:#111113; }
+  @media (max-width:820px){ .hall-wall{ top:9vh; gap:16px } .lane{ gap:16px } .wall-tile{ width:120px } }
+  @media (prefers-reduced-motion:reduce){ .lane{ animation:none } }
   .hall-bg{ position:absolute; inset:-8%; width:116%; height:116%; object-fit:cover; filter:blur(60px) brightness(.35) saturate(1.3); opacity:0; transition:opacity 1.2s; }
   .hall-bg.on{ opacity:1; }
   .hall-img.contain{ object-fit:contain; padding:12vh 8vw 26vh 30vw;
@@ -2801,18 +2817,17 @@ document.addEventListener('keydown', e=>{
 (()=>{
   const DEF=[['assets/01_cardcase.jpg','자개 쌍학 명함통'],['assets/02_vip_spoon.jpg','방짜유기 수저세트'],['assets/03_ilwol_clock.jpg','일월오봉도 시계'],['assets/04_glencairn.jpg','글랜캐런 글래스 2P']];
   let S=DEF; try{ const c=JSON.parse(localStorage.getItem('kbaHall')||'[]'); if(c.length) S=c; }catch(e){}
-  const hall=document.getElementById('gate'),img=document.getElementById('hallImg'),items=document.getElementById('hallItems'),cap=document.getElementById('hallCap');
+  const hall=document.getElementById('gate'),cap=document.getElementById('hallCap');
   hall.addEventListener('pointermove',e=>{const r=hall.getBoundingClientRect();hall.style.setProperty('--x',e.clientX-r.left+'px');hall.style.setProperty('--y',e.clientY-r.top+'px')});
-  items.innerHTML='<button type="button" data-step="-1" aria-label="이전 기념품">‹ 이전</button><span id="hallNum"></span><button type="button" data-step="1" aria-label="다음 기념품">다음 ›</button>';
-  const num=document.getElementById('hallNum');
-  const bg=document.createElement('img'); bg.className='hall-bg'; bg.alt=''; bg.setAttribute('aria-hidden','true'); hall.insertBefore(bg,img);
-  let i=0;
-  function show(k){ i=(k+S.length)%S.length; img.style.opacity=0;
-    setTimeout(()=>{ img.onerror=()=>show(i+1); const ct=!S[i][0].startsWith('assets/'); img.classList.toggle('contain',ct); bg.classList.toggle('on',ct); if(ct) bg.src=S[i][0]; img.src=S[i][0]; img.style.opacity=1; cap.firstChild.textContent=S[i][1]; num.textContent=(i+1)+' / '+S.length; },500); }
-  num.textContent='1 / '+S.length; { const ct=!S[0][0].startsWith('assets/'); img.classList.toggle('contain',ct); bg.classList.toggle('on',ct); if(ct) bg.src=S[0][0]; } img.src=S[0][0]; cap.firstChild.textContent=S[0][1];
-  items.onclick=e=>{ const b=e.target.closest('[data-step]'); if(b){ show(i+Number(b.dataset.step)); restart(); } };
-  let timer; const restart=()=>{ clearInterval(timer); if(!matchMedia('(prefers-reduced-motion:reduce)').matches) timer=setInterval(()=>{ if(!hall.classList.contains('hidden')) show(i+1) },5000); };
-  restart();
+  document.getElementById('hallImg').remove(); document.getElementById('hallItems').remove();
+  const esc2=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const tile=x=>`<figure class="wall-tile"><div class="wall-pic"><img src="${esc2(x[0])}" alt="" decoding="async" onerror="this.closest('figure').remove()"></div><figcaption>${esc2(x[1])}</figcaption></figure>`;
+  let pool=S.slice(); while(pool.length<12) pool=pool.concat(S);
+  const half=Math.ceil(pool.length/2), rows=[pool.slice(0,half), pool.slice(half)];
+  const wall=document.createElement('div'); wall.className='hall-wall'; wall.setAttribute('aria-hidden','true');
+  wall.innerHTML=rows.map((r,k)=>`<div class="lane ${k?'rev':''}" style="--dur:${r.length*7}s">${r.map(tile).join('')}${r.map(tile).join('')}</div>`).join('');
+  hall.insertBefore(wall, hall.firstChild);
+  cap.innerHTML=`<b>공식 기념품 ${S===DEF?'':S.length+'점'}</b>`;
   /* 로그인 후 사진이 있는 품목 목록을 이 브라우저에 기억 → 다음 방문 때 입장 화면에서 순서대로 보여줌 */
   new MutationObserver(()=>{ try{
     if(state.demo) return;
