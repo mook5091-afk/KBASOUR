@@ -3,45 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KBA톡 — 기념품 신청</title>
+<title>대한변호사협회 기념품</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    /* 카카오 톤 — 따뜻한 화이트 표면 */
-    --bg:#F5F5F5;            /* 페이지 */
-    --surface:#FFFFFF;       /* 카드 */
-    --surface-2:#FAF8F2;     /* 살짝 옐로 톤이 도는 상승면 — 헤더/표 헤더/호버 */
-    --ink:#191919;           /* 본문 글자 */
-    --ink-2:#555555;         /* 보조 글자 */
-    --muted:#888888;         /* 옅은 글자 */
-    --faint:#A0A0A0;         /* 아주 옅은 글자(캡션) */
-    --line:#F0F0F0;          /* 가는 테두리 */
-    --line-2:#D9D9D9;        /* 조금 진한 테두리 */
-
-    /* 브랜드 — Kakao Yellow. 노란 배경엔 항상 검정 글자만 씁니다. */
-    --navy:#FEE500;          /* 강조 · 기본 CTA */
-    --navy-2:#FEE52B;        /* 강조 hover(더 밝게 — 카카오 버튼 규칙) */
-    --accent:#FEE500;
-    --gold:#FFF6D6;          /* 은은한 hover 표면(옐로 워시) */
-    --gold-ink:#8C7E00;
-    --teal:#4A2D17;          /* 로고 브라운 — 차트 시리즈색으로 사용 */
-
-    --ok:#0F7A3D;
-    --warn:#B8A500;
-    --err:#D93636;
-
-    --shadow-sm:0 1px 2px rgba(25,25,25,.05);
-    --shadow:0 1px 2px rgba(25,25,25,.04), 0 8px 20px -8px rgba(25,25,25,.12);
-    --shadow-lg:0 2px 4px rgba(25,25,25,.05), 0 16px 32px -8px rgba(25,25,25,.18);
-    --shadow-glow:0 8px 22px -4px rgba(254,229,0,.55);   /* 기본 CTA 전용 옐로 글로우 */
+    --bg:#000; --surface:#0E0E10; --surface-2:#151517;
+    --ink:#EDEDED; --ink-2:#B4B4B8; --muted:#8A8A8F; --faint:#5E5E63;
+    --line:#232326; --line-2:#333338;
+    --navy:#EDEDED; --navy-2:#FFFFFF; --accent:#EDEDED;
+    --gold:#1C1C1F; --gold-ink:#A9A9AE; --teal:#9FE3D8;
+    --ok:#5FD08A; --warn:#E5C04A; --err:#FF6B6B;
+    --shadow-sm:none; --shadow:none; --shadow-lg:0 24px 60px -20px rgba(0,0,0,.9);
+    --shadow-glow:none;
+    --nacre:linear-gradient(100deg,#E9E3FF 0%,#9FE3D8 18%,#F3D2E6 36%,#FFF3D1 52%,#A9C8FF 70%,#E9E3FF 88%,#9FE3D8 100%);
   }
   *{ -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
   html,body{ background:var(--bg); }
   body{
-    font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
     color:var(--ink); font-size:15px; font-weight:500; line-height:1.65;
     letter-spacing:-.01em;
   }
@@ -300,83 +283,120 @@
   .seg > button:hover{ background:var(--gold); color:var(--ink); }
   .seg > button[aria-pressed="true"]{ background:var(--navy); color:#191919; }
 </style>
+
+<style id="vitrine">
+  /* ── 진열장 테마 덮어쓰기 ── */
+  ::selection{ background:#9FE3D8; color:#000; }
+  :focus-visible{ outline:2px solid #9FE3D8; outline-offset:3px; }
+  .field{ background:#151517; }
+  .field:focus{ background:#1A1A1D; box-shadow:0 0 0 1px var(--ink); }
+  input[type=checkbox]{ background:transparent; }
+  input[type=checkbox]:checked::after{ border-color:#000; }
+  .btn{ background:transparent; border-radius:999px; }
+  .btn:hover{ background:#1C1C1F; border-color:var(--line-2); }
+  .btn-primary,.btn-primary:hover{ color:#000; }
+  .btn-primary:hover{ box-shadow:none; background:#fff; border-color:#fff; }
+  .btn-danger:hover{ background:#2A1414; border-color:#5A2626; }
+  .btn-quiet,.btn-quiet:hover{ border-color:transparent; }
+  .chip{ background:transparent; }
+  .chip:hover{ border-color:var(--line-2); }
+  .chip-on,.chip-on:hover{ background:var(--navy); border-color:var(--navy); color:#000; }
+  .card,.panel{ background:var(--surface); border-color:var(--line); }
+  .rules{ height:1px; background:var(--nacre); }
+  .b-wait{ color:#E5C04A; border-color:#4A3F10; background:#1E1A08; }
+  .b-ok,.b-in{ color:#5FD08A; border-color:#1D4A2E; background:#0C1D13; }
+  .b-no{ color:#FF8A8A; border-color:#5A2626; background:#2A1414; }
+  .b-out{ color:#8AB4FF; border-color:#22385E; background:#0E1626; }
+  th.sorted{ background:#1C1C1F; } th.sorted > button{ color:var(--ink); }
+  .navlink-on{ color:var(--ink); }
+  .navlink-on::after{ height:1px; background:var(--nacre); }
+  .tabbtn-on,.tabbtn-on:hover{ color:#000; }
+  .seg > button{ background:transparent; }
+  .seg > button[aria-pressed="true"]{ background:var(--navy); color:#000; }
+  .btn-primary{ background:var(--navy); border-color:var(--navy); }
+  .viz{ --series-1:#9FE3D8; --grid:#1C1C1F;
+        --s0:#13201F; --s1:#1B3533; --s2:#245049; --s3:#2F6E64; --s4:#4C9A8E; --s5:#7CC5B9; --s6:#B8EDE4; }
+  .heat-1,.heat-2,.heat-3,.heat-4{ color:#EDEDED; }
+  .heat-5,.heat-6,.heat-7{ color:#000; }
+  #vizTip{ background:#EDEDED; color:#000; } #vizTip .dim{ color:#555; }
+  .scroll-y::-webkit-scrollbar-thumb{ background:#333338; }
+  header.sticky{ background:rgba(0,0,0,.72) !important; }
+
+  /* 자개 · 엠블럼 */
+  .nacre{ background:var(--nacre); background-size:300% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:sheen 9s linear infinite; }
+  @keyframes sheen{ to{ background-position:-300% 0 } }
+  .emblem{ display:inline-block; aspect-ratio:336/327; background:var(--nacre); background-size:300% 100%; animation:sheen 9s linear infinite;
+           -webkit-mask:url(assets/kba_emblem.png) center/contain no-repeat; mask:url(assets/kba_emblem.png) center/contain no-repeat; }
+
+  /* ① 입장 홀 */
+  #gate.hall{ position:relative; height:100vh; min-height:640px; overflow:hidden; background:#000; color:var(--ink); }
+  .hall-img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:opacity 1.2s; }
+  .hall-dark{ position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(circle 300px at var(--x,50%) var(--y,45%),transparent 0,rgba(0,0,0,.55) 45%,rgba(0,0,0,.94) 100%); }
+  .hall-top{ position:absolute; top:28px; left:4vw; right:4vw; display:flex; justify-content:space-between; align-items:center; }
+  .hall-mark{ display:flex; align-items:center; gap:12px; font-weight:700; font-size:15px; }
+  .hall-mark .emblem{ width:34px; }
+  .hall-top > span:last-child{ color:var(--muted); font-size:13px; }
+  .hall-seal{ position:absolute; right:-6vw; top:50%; width:min(52vw,640px); transform:translateY(-55%); opacity:.1; pointer-events:none; }
+  .hall h1{ position:absolute; left:4vw; right:4vw; bottom:15vh; font-size:clamp(64px,13vw,200px); font-weight:900; letter-spacing:-.06em; line-height:.9; pointer-events:none; }
+  .hall-cap{ position:absolute; left:4vw; bottom:calc(15vh - 44px); font-size:15px; color:var(--muted); }
+  .hall-cap b{ color:var(--ink); font-weight:600; }
+  .hall-items{ position:absolute; left:4vw; bottom:5vh; display:flex; gap:20px; font-size:13px; color:var(--muted); }
+  .hall-items button{ padding:4px 0; transition:color .3s; } .hall-items button.on{ color:var(--ink); }
+  .hall-enter{ position:absolute; right:4vw; bottom:5vh; }
+  .hall-enter .row{ display:flex; align-items:center; border-bottom:1px solid #ffffff55; transition:border-color .3s; }
+  .hall-enter .row:focus-within{ border-color:#fff; }
+  .hall-enter input{ width:180px; background:none; border:0; outline:none; padding:12px 0; font-size:18px; letter-spacing:.4em; color:var(--ink); }
+  .hall-enter input::placeholder{ letter-spacing:0; font-size:14px; color:var(--muted); }
+  .hall-enter button{ padding:12px 0 12px 16px; font-size:14px; font-weight:600; color:var(--ink); }
+  .hall-enter #gateErr{ position:absolute; right:0; top:100%; margin-top:8px; font-size:13px; color:var(--err); white-space:nowrap; }
+
+  /* ② 진열장 카드 */
+  .room-head h1{ font-size:clamp(48px,7vw,104px); font-weight:900; letter-spacing:-.055em; line-height:.95; }
+  #grid{ gap:4vw 3vw !important; }
+  @media (min-width:640px){ #grid{ grid-template-columns:repeat(2,minmax(0,1fr)) !important; } }
+  #grid .card{ background:transparent; border:0; border-radius:0; box-shadow:none; overflow:visible; }
+  #grid .card:hover{ transform:none; box-shadow:none; }
+  #grid .card > div:first-child{ overflow:hidden; background:var(--surface); }
+  #grid .art-wrap{ aspect-ratio:5/4; background:var(--surface); }
+  #grid .art-photo{ inset:0; width:100%; height:100%; object-fit:cover; }
+  #grid .art,#grid .art-photo{ filter:brightness(.32) saturate(.6); transition:filter .7s ease, transform 1.2s cubic-bezier(.2,.7,.2,1); }
+  #grid .card:hover .art,#grid .card:hover .art-photo,#grid .card:focus-within .art,#grid .card:focus-within .art-photo{ filter:none; transform:scale(1.04); }
+  #grid .card > div:first-child::after{ content:''; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .5s;
+    background:radial-gradient(circle 260px at var(--x,50%) var(--y,40%),rgba(255,250,235,.18),transparent 70%); }
+  #grid .card:hover > div:first-child::after{ opacity:1; }
+  @media (hover:none){ #grid .art,#grid .art-photo{ filter:none; } }
+  #grid .card > div + div{ border:0 !important; padding:22px 0 0; }
+  #grid .card h3{ font-size:22px; font-weight:700; letter-spacing:-.035em; }
+  #grid .card > div + div > div{ border:0 !important; }
+  #grid .card .btn-primary{ background:transparent; border:0; border-bottom:1px solid var(--ink); border-radius:0; color:var(--ink); padding:2px 0; font-size:14px; font-weight:600; }
+  #grid .card .btn-primary:hover{ background:transparent; color:#fff; }
+  #grid .card span.bg-black\/70{ background:var(--nacre); background-size:200% 100%; color:#000; border:0; border-radius:0; }
+  @media (max-width:820px){
+    .hall-enter{ left:4vw; bottom:13vh; } .hall-enter input{ flex:1; width:auto; }
+    .hall-items{ bottom:4vh; } .hall h1{ bottom:26vh; } .hall-cap{ bottom:calc(26vh - 40px); }
+  }
+  @media (prefers-reduced-motion:reduce){ .nacre,.emblem{ animation:none; } .hall-img,#grid .art,#grid .art-photo{ transition:none; } }
+</style>
 </head>
 <body class="overflow-x-hidden">
 
 <!-- ══════════════════════════ 접속 게이트 ══════════════════════════ -->
-<div id="gate" class="min-h-screen w-full grid lg:grid-cols-12">
-
-  <!-- 브랜드 패널 -->
-  <div class="lg:col-span-5 relative overflow-hidden flex flex-col justify-between px-8 sm:px-12 py-12 lg:py-14"
-       style="background:var(--surface-2); border-right:1px solid var(--line)">
-    <svg class="absolute inset-0 w-full h-full opacity-[.05] pointer-events-none" aria-hidden="true">
-      <defs>
-        <pattern id="dotpat" width="14" height="14" patternUnits="userSpaceOnUse">
-          <circle cx="2" cy="2" r="1.4" fill="#4A2D17"/>
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#dotpat)"/>
-    </svg>
-    <div class="absolute -right-20 -top-20 w-[420px] h-[420px] rounded-full pointer-events-none"
-         style="background:radial-gradient(circle,rgba(254,229,0,.55),transparent 70%)"></div>
-    <div class="absolute -left-24 -bottom-24 w-[360px] h-[360px] rounded-full pointer-events-none"
-         style="background:radial-gradient(circle,rgba(254,229,0,.30),transparent 70%)"></div>
-
-    <div class="relative">
-      <p class="text-[11px] font-bold tracking-[.28em] uppercase" style="color:var(--gold-ink)">Korean Bar Association</p>
-      <div class="mt-4 flex items-center gap-2.5">
-        <span class="w-9 h-9 flex items-center justify-center flex-none rounded-[12px]" style="background:#191919">
-          <svg aria-hidden="true" viewBox="0 0 24 24" style="width:19px;height:19px" fill="var(--navy)"><path d="M12 3C7 3 3 6.4 3 10.6c0 2.7 1.7 5.1 4.3 6.5l-1 3.7 4.1-2.4c.5.07 1 .1 1.6.1 5 0 9-3.4 9-7.6S17 3 12 3Z"/></svg>
-        </span>
-        <p class="text-[19px] font-black tracking-[-.02em]" style="color:var(--ink)">KBA톡</p>
-      </div>
+<div id="gate" class="hall">
+  <img id="hallImg" class="hall-img" src="assets/01_cardcase.jpg" alt="">
+  <div class="hall-dark"></div>
+  <div class="hall-top"><span class="hall-mark"><i class="emblem" aria-hidden="true"></i>대한변호사협회</span><span>공식 기념품</span></div>
+  <i class="emblem hall-seal" aria-hidden="true"></i>
+  <h1 class="nacre">품격을<br>건네다</h1>
+  <p class="hall-cap" id="hallCap"><b>자개 쌍학 명함통</b></p>
+  <div class="hall-items" id="hallItems"></div>
+  <form id="gateForm" class="hall-enter">
+    <div class="row">
+      <input id="gatePw" type="password" placeholder="접속 암호" aria-label="접속 암호" autocomplete="current-password">
+      <button type="submit" id="gateBtn">입장</button>
     </div>
-
-    <div class="relative py-14 lg:py-0">
-      <h1 class="serif text-[38px] sm:text-[48px] kr" style="color:var(--ink)">
-        기념품을<br>간편하게 신청하세요
-      </h1>
-      <div class="mt-8 flex gap-1.5" aria-hidden="true">
-        <span class="h-1.5 w-14 rounded-full" style="background:var(--navy)"></span>
-        <span class="h-1.5 w-7 rounded-full" style="background:rgba(25,25,25,.14)"></span>
-        <span class="h-1.5 w-3 rounded-full" style="background:rgba(25,25,25,.07)"></span>
-      </div>
-      <p class="mt-7 text-[14.5px] leading-[1.8] kr max-w-[340px]" style="color:var(--ink-2)">
-        협회 대내외 행사·예방·의전에 사용할 기념품을 신청하고, 재고를 한곳에서 관리합니다.
-      </p>
-    </div>
-
-    <p class="relative text-[11.5px] tracking-wide" style="color:var(--muted)">© 대한변호사협회 사무국</p>
-  </div>
-
-  <!-- 로그인 폼 -->
-  <div class="lg:col-span-7 flex items-center justify-center px-6 py-16 lg:py-0">
-    <div class="w-full max-w-[380px] fade-up">
-      <div class="panel p-8">
-        <p class="eyebrow">Access</p>
-        <h2 class="serif text-[27px] mt-3 kr">접속 암호를<br>입력하세요</h2>
-        <div class="rules my-5"></div>
-        <p class="text-[13.5px] text-[var(--ink-2)] kr leading-relaxed">
-          사무국에서 안내받은 공용 암호를 입력하면 신청 화면으로 이동합니다.
-        </p>
-
-        <form id="gateForm" class="mt-7">
-          <label class="label" for="gatePw">접속 암호</label>
-          <input id="gatePw" type="password" placeholder="••••" autocomplete="current-password"
-                 class="field text-center text-[24px] tracking-[.45em] py-3.5"
-                 style="font-family:'IBM Plex Mono',monospace">
-          <p id="gateErr" class="text-[13px] text-[var(--err)] mt-2.5 h-5 kr font-semibold"></p>
-          <button type="submit" id="gateBtn" class="btn btn-primary w-full py-3.5 mt-1">
-            확인
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </button>
-        </form>
-      </div>
-      <p class="mt-6 text-[12.5px] text-[var(--muted)] kr leading-relaxed text-center">
-        암호를 모르시면 사무국 총무팀으로 문의해 주세요.
-      </p>
-    </div>
-  </div>
+    <p id="gateErr"></p>
+  </form>
 </div>
 
 <!-- ══════════════════════════ 본 화면 ══════════════════════════ -->
@@ -396,13 +416,8 @@
   <header class="sticky top-0 z-40 backdrop-blur-md" style="background:rgba(255,255,255,.85); border-bottom:1px solid var(--line)">
     <div class="max-w-[1200px] mx-auto px-5 sm:px-8 h-[64px] flex items-center justify-between gap-6">
       <button id="brandBtn" class="flex items-center gap-3 min-w-0 text-left">
-        <span class="w-9 h-9 flex items-center justify-center flex-none rounded-[11px]" style="background:#191919">
-          <svg aria-hidden="true" viewBox="0 0 24 24" style="width:17px;height:17px" fill="var(--navy)"><path d="M12 3C7 3 3 6.4 3 10.6c0 2.7 1.7 5.1 4.3 6.5l-1 3.7 4.1-2.4c.5.07 1 .1 1.6.1 5 0 9-3.4 9-7.6S17 3 12 3Z"/></svg>
-        </span>
-        <span class="min-w-0">
-          <span class="block text-[14px] font-black tracking-[-.01em] leading-tight truncate">KBA톡</span>
-          <span class="block text-[11px] text-[var(--muted)] leading-tight truncate">기념품 신청 · 대한변호사협회 사무국</span>
-        </span>
+        <i class="emblem flex-none" style="width:30px" aria-hidden="true"></i>
+        <span class="text-[15px] font-bold tracking-[-.01em] truncate">대한변호사협회 기념품</span>
       </button>
 
       <nav class="flex items-center gap-5 sm:gap-7">
@@ -424,14 +439,13 @@
   <!-- ── 카탈로그 ── -->
   <main id="viewCatalog" class="flex-1">
     <section class="max-w-[1200px] mx-auto px-5 sm:px-8 pt-14 sm:pt-20">
-      <p class="eyebrow">Souvenir Catalogue</p>
-      <h1 class="serif text-[32px] sm:text-[44px] leading-[1.24] tracking-[-.015em] mt-3.5 kr max-w-[620px]">
-        협회 기념품을<br class="hidden sm:block"> 신청합니다
-      </h1>
-      <p class="mt-5 text-[15px] text-[var(--ink-2)] leading-[1.8] kr max-w-[560px]">
+      <div class="room-head">
+        <h1>오늘의<br>진열장</h1>
+        <p class="mt-6 text-[15px] text-[var(--muted)] leading-[1.8] kr max-w-[560px]">
       사무국장 대면 보고 후 신청하시기 바라며, 신청하면 즉시 재고에 반영됩니다.
         수량이 넉넉하지 않은 품목은 용도를 구체적으로 적어 주세요.
       </p>
+      </div>
       <div id="stats" class="mt-12 sm:mt-14 grid grid-cols-2 md:grid-cols-4 border-t border-[var(--line)]"></div>
     </section>
 
@@ -983,7 +997,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbyGbQccUmbOHtQXTuGTQgWO
 
 /* 화면 버전 — 붙여넣기가 제대로 됐는지 화면 맨 아래에서 확인할 수 있습니다.
    기능을 고칠 때마다 이 값을 올립니다. */
-const BUILD = '0731-kbatalk';
+const BUILD = '1203-vitrine';
 
 /* ── 초기 품목 시드 (데모 모드 전용 / 서버 연동 시 미사용) ── */
 const SEED_ITEMS = [
@@ -1078,16 +1092,11 @@ const ICON_RULES = [
 
 /* 카카오 톤 파스텔 색 조합 — [배경 시작, 배경 끝, 원형 장식, 아이콘 선] · 흰 카드 위 아이콘 대비 5.2~8.9 검증됨 */
 const PALETTES = [
-  ['#FFF9D6','#FFF1A8','#FFE04D','#6B5300'],  /* 옐로(브랜드) */
-  ['#FBF0E4','#F0D9BC','#D9B27E','#5C3B18'],  /* 브라운(라이언) */
-  ['#FDECEC','#FAD3D3','#F2A6A6','#8A2F2F'],  /* 핑크(어피치) */
-  ['#E9F0F6','#D3E1EC','#AFC6DC','#2F4D6B'],  /* 블루그레이(챗bg) */
-  ['#E7F7EE','#C9EEDA','#93DCB8','#1F6B45'],  /* 민트 */
-  ['#F2EEFB','#E1D8F5','#C2ABEA','#4E2E8A'],  /* 라벤더 */
-  ['#FDF0E4','#FBDDBE','#F3B87E','#7A4A12'],  /* 피치 */
-  ['#E6F3FC','#C9E6F9','#8FCBF0','#1B5A8A'],  /* 스카이블루 */
-  ['#F6F1E6','#E9DCC0','#CDB682','#5A481B'],  /* 샌드 */
-  ['#FDEAEE','#F9CFD9','#F095AC','#8A1F41']   /* 로즈 */
+  ['#141416','#0B0B0C','#2A2A2E','#9FE3D8'],
+  ['#161417','#0B0A0C','#2C2630','#F3D2E6'],
+  ['#141518','#0A0B0D','#262A33','#A9C8FF'],
+  ['#161513','#0C0B0A','#2E2B24','#FFF3D1'],
+  ['#151418','#0B0A0D','#29263A','#E9E3FF']
 ];
 
 function hashStr(s){
@@ -2565,7 +2574,7 @@ function openHistory(id){
   $('#countErr').textContent = '';
 
   $('#histBody').innerHTML = rows.length ? rows.map(({l,run,rec,gap})=>`
-    <tr ${gap?'style="background:#FFE5E5"':''}>
+    <tr ${gap?'style="background:#2A1414"':''}>
       <td class="text-[var(--muted)] whitespace-nowrap">${esc(l.ts)}</td>
       <td class="whitespace-nowrap"><span class="badge ${String(l.type).startsWith('입고')||l.type==='신규등록'||l.type==='대량등록'?'b-in':(String(l.type).startsWith('출고')?'b-out':'b-wait')}">${esc(l.type)}</span></td>
       <td class="text-right font-semibold ${Number(l.delta)>0?'text-[var(--ok)]':Number(l.delta)<0?'text-[var(--err)]':'text-[var(--muted)]'}" style="font-family:'IBM Plex Mono',monospace">${Number(l.delta)>0?'+':''}${nf(l.delta)}</td>
@@ -2771,6 +2780,22 @@ document.addEventListener('keydown', e=>{
       sync(false, '연결 오류');
     }
   }
+})();
+</script>
+<script id="vitrine-fx">
+(()=>{
+  const S=[['01_cardcase','자개 쌍학 명함통'],['02_vip_spoon','방짜유기 수저세트'],['03_ilwol_clock','일월오봉도 시계'],['04_glencairn','글랜캐런 글래스 2P']];
+  const hall=document.getElementById('gate'),img=document.getElementById('hallImg'),items=document.getElementById('hallItems'),cap=document.getElementById('hallCap');
+  hall.addEventListener('pointermove',e=>{const r=hall.getBoundingClientRect();hall.style.setProperty('--x',e.clientX-r.left+'px');hall.style.setProperty('--y',e.clientY-r.top+'px')});
+  items.innerHTML=S.map((s,k)=>`<button type="button" class="${k?'':'on'}">${s[1]}</button>`).join('');
+  let i=0;
+  function show(k){i=k;img.style.opacity=0;setTimeout(()=>{img.src='assets/'+S[k][0]+'.jpg';img.style.opacity=1;cap.firstChild.textContent=S[k][1]},500);
+    [...items.children].forEach((b,n)=>b.classList.toggle('on',n===k))}
+  items.onclick=e=>{const n=[...items.children].indexOf(e.target);if(n>=0)show(n)};
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches) setInterval(()=>{ if(!hall.classList.contains('hidden')) show((i+1)%S.length) },7000);
+  const grid=document.getElementById('grid');
+  grid.addEventListener('pointermove',e=>{const v=e.target.closest('.card > div:first-child');if(!v)return;const r=v.getBoundingClientRect();
+    v.style.setProperty('--x',e.clientX-r.left+'px');v.style.setProperty('--y',e.clientY-r.top+'px')});
 })();
 </script>
 </body>
