@@ -372,6 +372,10 @@
   #grid .card .btn-primary{ background:transparent; border:0; border-bottom:1px solid var(--ink); border-radius:0; color:var(--ink); padding:2px 0; font-size:14px; font-weight:600; }
   #grid .card .btn-primary:hover{ background:transparent; color:#fff; }
   #grid .card span.bg-black\/70{ background:var(--nacre); background-size:200% 100%; color:#000; border:0; border-radius:0; }
+  @media (min-width:1024px){ #grid.cols-4{ grid-template-columns:repeat(4,minmax(0,1fr)) !important; gap:40px 20px !important; } }
+  #grid.cols-4 .card h3{ font-size:16px; }
+  #grid.cols-4 .art-wrap{ aspect-ratio:1/1; }
+  @media (max-width:1023px){ #colSeg{ display:none; } }
   @media (max-width:820px){
     .hall-enter{ left:4vw; bottom:13vh; } .hall-enter input{ flex:1; width:auto; }
     .hall-items{ bottom:4vh; } .hall h1{ bottom:26vh; } .hall-cap{ bottom:calc(26vh - 40px); }
@@ -2794,6 +2798,15 @@ document.addEventListener('keydown', e=>{
   items.onclick=e=>{const n=[...items.children].indexOf(e.target);if(n>=0)show(n)};
   if(!matchMedia('(prefers-reduced-motion:reduce)').matches) setInterval(()=>{ if(!hall.classList.contains('hidden')) show((i+1)%S.length) },7000);
   const grid=document.getElementById('grid');
+  const vs=document.querySelector('.seg[aria-label="보기 방식"]');
+  if(vs){ const cs=document.createElement('div'); cs.className='seg'; cs.id='colSeg'; cs.setAttribute('role','group'); cs.setAttribute('aria-label','한 줄 개수');
+    cs.innerHTML='<button type="button" data-cols="2">2개씩</button><button type="button" data-cols="4">4개씩</button>';
+    vs.after(cs);
+    const setCols=n=>{ grid.classList.toggle('cols-4',n==='4'); cs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cols===n)); try{localStorage.setItem('kbaCols',n)}catch(e){} };
+    cs.onclick=e=>{ const b=e.target.closest('[data-cols]'); if(b) setCols(b.dataset.cols); };
+    let saved='2'; try{ saved=localStorage.getItem('kbaCols')||'2' }catch(e){}
+    setCols(saved);
+  }
   grid.addEventListener('pointermove',e=>{const v=e.target.closest('.card > div:first-child');if(!v)return;const r=v.getBoundingClientRect();
     v.style.setProperty('--x',e.clientX-r.left+'px');v.style.setProperty('--y',e.clientY-r.top+'px')});
 })();
